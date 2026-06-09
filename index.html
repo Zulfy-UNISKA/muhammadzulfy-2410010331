@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_033772ff25239762428ba93985ddfe90 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 220px; height: 140px; 
+                background-color: rgba(255, 255, 255, 0.9);
+                border:2px solid grey; border-radius:5px; z-index:9999; font-size:12px; padding: 10px;">
+        <p style="margin-top: 0; margin-bottom: 5px; font-weight: bold; text-align: center; border-bottom: 1px solid grey;">
+            Indikator Status Banjir
+        </p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker fa-1.5x" style="color:darkred"></i> Siaga 1 (Kritis/Bandang)</p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker fa-1.5x" style="color:orange"></i> Waspada (Menengah/Rob)</p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker fa-1.5x" style="color:cadetblue"></i> Siaga Ringan (Genangan)</p>
+        <p style="margin: 5px 0; font-size: 10px; color: gray;">*Radius lingkaran = Luas estimasi terdampak</p>
+    </div>
+    
+    
+    <h3 align="center" style="font-size:16px; color: white; background: rgba(0,0,0,0.8); padding: 10px; margin: 0; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 9999; border-radius: 5px; border: 1px solid #444;">
+        <b>Peta Analisis Potensi & Dampak Banjir Kalimantan Selatan (13 Kab/Kota)</b>
+    </h3>
+    
+    
+            <div class="folium-map" id="map_033772ff25239762428ba93985ddfe90" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_033772ff25239762428ba93985ddfe90 = L.map(
+                "map_033772ff25239762428ba93985ddfe90",
+                {
+                    center: [-2.9, 115.3],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_da25ca05331566fc96026689a91bad57 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_da25ca05331566fc96026689a91bad57.addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            var feature_group_a32d91f7522539455c1b55eb1174f308 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_a86fba764d180355ffcd79b8efe4d17e = L.heatLayer(
+                [[-3.4116, 114.8519, 10], [-3.375, 114.73, 9], [-3.2, 115.05, 8], [-2.5937, 115.3853, 10], [-2.6653, 115.48, 9], [-3.0561, 114.6542, 9], [-2.85, 114.75, 7], [-3.3512, 114.5888, 8], [-3.2845, 114.6062, 7], [-3.65, 114.68, 8], [-3.7972, 114.7656, 6], [-3.4833, 114.85, 8], [-2.7167, 115.15, 8], [-2.7712, 115.2625, 6], [-2.4169, 115.2348, 9], [-2.1706, 115.3789, 7], [-2.3364, 115.4633, 7], [-2.9304, 115.1565, 7], [-3.7333, 115.4667, 8], [-3.2384, 116.2238, 6]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 35,
+  "blur": 20,
+  "gradient": {
+  0.4: "cyan",
+  0.6: "lime",
+  0.8: "orange",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_a86fba764d180355ffcd79b8efe4d17e.addTo(feature_group_a32d91f7522539455c1b55eb1174f308);
+        
+    
+            feature_group_a32d91f7522539455c1b55eb1174f308.addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            var marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_73c9d13782e075a870ad248ec34756f6 = L.marker(
+                [-3.4116, 114.8519],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_c47295de3285e266f0764a784618b1a8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14e09c73eeac261eb12d14a4db83ffb0 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4e99032e1885b0624543774312f71c90 = $(`<div id="html_4e99032e1885b0624543774312f71c90" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Banjar</b></h4>                 <span style="font-size: 11px;">Kawasan: Martapura & Astambul</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga 1 (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Luapan Sungai Martapura akibat kiriman hulu Riam Kiwa.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Lebih dari 12.000 KK terdampak, ribuan rumah terendam hingga atap.                 </p>             </div>         </div>         </div>`)[0];
+                popup_14e09c73eeac261eb12d14a4db83ffb0.setContent(html_4e99032e1885b0624543774312f71c90);
+            
+        
+
+        marker_73c9d13782e075a870ad248ec34756f6.bindPopup(popup_14e09c73eeac261eb12d14a4db83ffb0)
+        ;
+
+        
+    
+    
+            marker_73c9d13782e075a870ad248ec34756f6.bindTooltip(
+                `<div>
+                     Klik untuk info: Martapura & Astambul
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_73c9d13782e075a870ad248ec34756f6.setIcon(icon_c47295de3285e266f0764a784618b1a8);
+            
+    
+            var marker_c5dec388acf1f4bda21a2e36185b9471 = L.marker(
+                [-3.375, 114.73],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_47c52d5ca6025876148ea83b48356c2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4dcbc0ee9bb3ab1bad27f0066d23a236 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e21214d370ea29adeb4d23e71761eafc = $(`<div id="html_e21214d370ea29adeb4d23e71761eafc" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Banjar</b></h4>                 <span style="font-size: 11px;">Kawasan: Sungai Tabuk & Martapura Barat</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga 1 (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Pertemuan luapan sungai dan pasang surut laut (Rob).                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Kawasan lumbung padi rusak, jalan poros desa terputus total.                 </p>             </div>         </div>         </div>`)[0];
+                popup_4dcbc0ee9bb3ab1bad27f0066d23a236.setContent(html_e21214d370ea29adeb4d23e71761eafc);
+            
+        
+
+        marker_c5dec388acf1f4bda21a2e36185b9471.bindPopup(popup_4dcbc0ee9bb3ab1bad27f0066d23a236)
+        ;
+
+        
+    
+    
+            marker_c5dec388acf1f4bda21a2e36185b9471.bindTooltip(
+                `<div>
+                     Klik untuk info: Sungai Tabuk & Martapura Barat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c5dec388acf1f4bda21a2e36185b9471.setIcon(icon_47c52d5ca6025876148ea83b48356c2d);
+            
+    
+            var marker_37410b1346ffa72112abf365444f010d = L.marker(
+                [-3.2, 115.05],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_d21a6e69ca10d6a4925833218cfdd54d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28ad6ebeb236617c500cfea1053713bc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7705e1293c1d04273383c55dce8acca8 = $(`<div id="html_7705e1293c1d04273383c55dce8acca8" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Banjar</b></h4>                 <span style="font-size: 11px;">Kawasan: Pengaron & Simpang Empat</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir bandang kiriman cepat dari dataran tinggi/hulu.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Infrastruktur jembatan gantung putus, 3.500 jiwa terisolir.                 </p>             </div>         </div>         </div>`)[0];
+                popup_28ad6ebeb236617c500cfea1053713bc.setContent(html_7705e1293c1d04273383c55dce8acca8);
+            
+        
+
+        marker_37410b1346ffa72112abf365444f010d.bindPopup(popup_28ad6ebeb236617c500cfea1053713bc)
+        ;
+
+        
+    
+    
+            marker_37410b1346ffa72112abf365444f010d.bindTooltip(
+                `<div>
+                     Klik untuk info: Pengaron & Simpang Empat
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_37410b1346ffa72112abf365444f010d.setIcon(icon_d21a6e69ca10d6a4925833218cfdd54d);
+            
+    
+            var marker_a532e08ac976a27f732a6dff757a78f4 = L.marker(
+                [-2.5937, 115.3853],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_0abe12a6d7aebcbe90fd75a9094e0e24 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e0f0e1fedf6949a65af879964c41780 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_366154a1e4090a71fba5bb218ec18c7f = $(`<div id="html_366154a1e4090a71fba5bb218ec18c7f" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Hulu Sungai Tengah</b></h4>                 <span style="font-size: 11px;">Kawasan: Barabai (Pusat Kota)</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga 1 (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Limpasan debit air ekstrem dari Pegunungan Meratus.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Pusat ekonomi lumpuh, ketinggian air 50-100 cm, 8.000+ warga mengungsi.                 </p>             </div>         </div>         </div>`)[0];
+                popup_8e0f0e1fedf6949a65af879964c41780.setContent(html_366154a1e4090a71fba5bb218ec18c7f);
+            
+        
+
+        marker_a532e08ac976a27f732a6dff757a78f4.bindPopup(popup_8e0f0e1fedf6949a65af879964c41780)
+        ;
+
+        
+    
+    
+            marker_a532e08ac976a27f732a6dff757a78f4.bindTooltip(
+                `<div>
+                     Klik untuk info: Barabai (Pusat Kota)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a532e08ac976a27f732a6dff757a78f4.setIcon(icon_0abe12a6d7aebcbe90fd75a9094e0e24);
+            
+    
+            var marker_ad1c8825402e6fe3041abee25fe0ae99 = L.marker(
+                [-2.6653, 115.48],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_77f350c6dc8fe10b56d59d1e9f03aaff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_42b74fae11b4dbb6208c38c36c810948 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8db9e9d8ed58c466c775fd2358a81cf9 = $(`<div id="html_8db9e9d8ed58c466c775fd2358a81cf9" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Hulu Sungai Tengah</b></h4>                 <span style="font-size: 11px;">Kawasan: Hantakan & Batu Benawa</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Tanggap Darurat (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir Bandang & Longsor susulan di hulu.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Ratusan rumah hanyut/rusak berat, aliran listrik padam total.                 </p>             </div>         </div>         </div>`)[0];
+                popup_42b74fae11b4dbb6208c38c36c810948.setContent(html_8db9e9d8ed58c466c775fd2358a81cf9);
+            
+        
+
+        marker_ad1c8825402e6fe3041abee25fe0ae99.bindPopup(popup_42b74fae11b4dbb6208c38c36c810948)
+        ;
+
+        
+    
+    
+            marker_ad1c8825402e6fe3041abee25fe0ae99.bindTooltip(
+                `<div>
+                     Klik untuk info: Hantakan & Batu Benawa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ad1c8825402e6fe3041abee25fe0ae99.setIcon(icon_77f350c6dc8fe10b56d59d1e9f03aaff);
+            
+    
+            var marker_29c9c433a350f2d0a14d52a643f41961 = L.marker(
+                [-3.0561, 114.6542],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_8bbc7f6a83208fffa2dc4bb4f1c355d4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0efd30297d5893daa8921f041d253bbf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3de8d1bb7a21de56257d62facb65bd79 = $(`<div id="html_3de8d1bb7a21de56257d62facb65bd79" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Barito Kuala</b></h4>                 <span style="font-size: 11px;">Kawasan: Jejangkit & Mandastana</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga 1 (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir genangan panjang (slow onset) karena topografi cekungan.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Lebih dari 4.000 hektare sawah gagal panen, air surut sangat lambat (berminggu-minggu).                 </p>             </div>         </div>         </div>`)[0];
+                popup_0efd30297d5893daa8921f041d253bbf.setContent(html_3de8d1bb7a21de56257d62facb65bd79);
+            
+        
+
+        marker_29c9c433a350f2d0a14d52a643f41961.bindPopup(popup_0efd30297d5893daa8921f041d253bbf)
+        ;
+
+        
+    
+    
+            marker_29c9c433a350f2d0a14d52a643f41961.bindTooltip(
+                `<div>
+                     Klik untuk info: Jejangkit & Mandastana
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_29c9c433a350f2d0a14d52a643f41961.setIcon(icon_8bbc7f6a83208fffa2dc4bb4f1c355d4);
+            
+    
+            var marker_20ed2458b97cbef0ff812f285cc3427f = L.marker(
+                [-2.85, 114.75],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_eaa0908f7685514bd8df5f395bab05de = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dec844144a3dc66f1566fab0980f1cb2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_01afe8fd9ad1bc4f21a6f57e272ba69e = $(`<div id="html_01afe8fd9ad1bc4f21a6f57e272ba69e" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Barito Kuala</b></h4>                 <span style="font-size: 11px;">Kawasan: Kuripan & Tabukan</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Luapan Sungai Barito saat puncak musim hujan.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Pemukiman bantaran sungai terendam 40-60 cm.                 </p>             </div>         </div>         </div>`)[0];
+                popup_dec844144a3dc66f1566fab0980f1cb2.setContent(html_01afe8fd9ad1bc4f21a6f57e272ba69e);
+            
+        
+
+        marker_20ed2458b97cbef0ff812f285cc3427f.bindPopup(popup_dec844144a3dc66f1566fab0980f1cb2)
+        ;
+
+        
+    
+    
+            marker_20ed2458b97cbef0ff812f285cc3427f.bindTooltip(
+                `<div>
+                     Klik untuk info: Kuripan & Tabukan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_20ed2458b97cbef0ff812f285cc3427f.setIcon(icon_eaa0908f7685514bd8df5f395bab05de);
+            
+    
+            var marker_e41f2e494998ab094826e14b51d08d92 = L.marker(
+                [-3.3512, 114.5888],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_00c0bd62f0f632ab04fdd43b2b518736 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a08e7cdfc70040e88bbed128f5fe963d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c656ffe6bdb88d3290e0f45c98e345c0 = $(`<div id="html_c656ffe6bdb88d3290e0f45c98e345c0" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kota Banjarmasin</b></h4>                 <span style="font-size: 11px;">Kawasan: Banjarmasin Selatan (Basirih, Kelayan)</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir ROB (Air pasang laut ekstrem) & penurunan muka tanah.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Genangan jalan raya tinggi, aktivitas logistik pelabuhan terganggu.                 </p>             </div>         </div>         </div>`)[0];
+                popup_a08e7cdfc70040e88bbed128f5fe963d.setContent(html_c656ffe6bdb88d3290e0f45c98e345c0);
+            
+        
+
+        marker_e41f2e494998ab094826e14b51d08d92.bindPopup(popup_a08e7cdfc70040e88bbed128f5fe963d)
+        ;
+
+        
+    
+    
+            marker_e41f2e494998ab094826e14b51d08d92.bindTooltip(
+                `<div>
+                     Klik untuk info: Banjarmasin Selatan (Basirih, Kelayan)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e41f2e494998ab094826e14b51d08d92.setIcon(icon_00c0bd62f0f632ab04fdd43b2b518736);
+            
+    
+            var marker_a39b68b1dbf0f101b4df3e3137a28833 = L.marker(
+                [-3.2845, 114.6062],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_44fdcfb1c0d962e7422f6440ccaf0c72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1306e7c442f3a2b3f278bb03cdd903e3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6461978b47fe7281cb677fabff1a11b5 = $(`<div id="html_6461978b47fe7281cb677fabff1a11b5" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kota Banjarmasin</b></h4>                 <span style="font-size: 11px;">Kawasan: Banjarmasin Utara (Alalak, Sei Andai)</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Intensitas hujan lokal tinggi dipadu pasang sungai.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Ribuan rumah padat penduduk terendam hingga selutut.                 </p>             </div>         </div>         </div>`)[0];
+                popup_1306e7c442f3a2b3f278bb03cdd903e3.setContent(html_6461978b47fe7281cb677fabff1a11b5);
+            
+        
+
+        marker_a39b68b1dbf0f101b4df3e3137a28833.bindPopup(popup_1306e7c442f3a2b3f278bb03cdd903e3)
+        ;
+
+        
+    
+    
+            marker_a39b68b1dbf0f101b4df3e3137a28833.bindTooltip(
+                `<div>
+                     Klik untuk info: Banjarmasin Utara (Alalak, Sei Andai)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a39b68b1dbf0f101b4df3e3137a28833.setIcon(icon_44fdcfb1c0d962e7422f6440ccaf0c72);
+            
+    
+            var marker_f33e3aa1484b5d8dabbabebb5fddbc2b = L.marker(
+                [-3.65, 114.68],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_a0fcac8022f4316f24e6f246e4343f1e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6b0420bac29a6d3837c1c60c274265e4 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2a4369c40d2aa8136439ea70710c5fb8 = $(`<div id="html_2a4369c40d2aa8136439ea70710c5fb8" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Tanah Laut</b></h4>                 <span style="font-size: 11px;">Kawasan: Kurau & Bumi Makmur</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir rob pesisir pantai & luapan muara sungai.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Tambak nelayan hancur, akses jalan provinsi terendam.                 </p>             </div>         </div>         </div>`)[0];
+                popup_6b0420bac29a6d3837c1c60c274265e4.setContent(html_2a4369c40d2aa8136439ea70710c5fb8);
+            
+        
+
+        marker_f33e3aa1484b5d8dabbabebb5fddbc2b.bindPopup(popup_6b0420bac29a6d3837c1c60c274265e4)
+        ;
+
+        
+    
+    
+            marker_f33e3aa1484b5d8dabbabebb5fddbc2b.bindTooltip(
+                `<div>
+                     Klik untuk info: Kurau & Bumi Makmur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f33e3aa1484b5d8dabbabebb5fddbc2b.setIcon(icon_a0fcac8022f4316f24e6f246e4343f1e);
+            
+    
+            var marker_3d9e096d6b11a7f9c1d592eefd7f2b4c = L.marker(
+                [-3.7972, 114.7656],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_e25e6f1fa8b5fa570d475cd9ac86e967 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "cadetblue",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb0771286b30a06a56a3bf2ff7b9b635 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ca3b2e2d6cfa68a2e2b968501fead01f = $(`<div id="html_ca3b2e2d6cfa68a2e2b968501fead01f" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: cadetblue; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Tanah Laut</b></h4>                 <span style="font-size: 11px;">Kawasan: Pelaihari & Bajuin</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:cadetblue; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga Ringan (Kuning)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Limpasan air dari perbukitan akibat penyempitan drainase.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Genangan temporer di wilayah pasar dan jalan poros.                 </p>             </div>         </div>         </div>`)[0];
+                popup_fb0771286b30a06a56a3bf2ff7b9b635.setContent(html_ca3b2e2d6cfa68a2e2b968501fead01f);
+            
+        
+
+        marker_3d9e096d6b11a7f9c1d592eefd7f2b4c.bindPopup(popup_fb0771286b30a06a56a3bf2ff7b9b635)
+        ;
+
+        
+    
+    
+            marker_3d9e096d6b11a7f9c1d592eefd7f2b4c.bindTooltip(
+                `<div>
+                     Klik untuk info: Pelaihari & Bajuin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d9e096d6b11a7f9c1d592eefd7f2b4c.setIcon(icon_e25e6f1fa8b5fa570d475cd9ac86e967);
+            
+    
+            var marker_4e5caf44d9dcfceec25d73ca87fc9c1a = L.marker(
+                [-3.4833, 114.85],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_a00fdc285298b741a8e9c3dbfa5fdd34 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a848e1f2e9e26974731258dc2f36a94f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9d6f7b605854083325e5cc29c48623a5 = $(`<div id="html_9d6f7b605854083325e5cc29c48623a5" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kota Banjarbaru</b></h4>                 <span style="font-size: 11px;">Kawasan: Cempaka & Sungai Tiung</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir bandang lokal (Flash flood) karena alih fungsi lahan resapan.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Air naik dalam hitungan jam, ratusan rumah & area pendulangan intan terendam.                 </p>             </div>         </div>         </div>`)[0];
+                popup_a848e1f2e9e26974731258dc2f36a94f.setContent(html_9d6f7b605854083325e5cc29c48623a5);
+            
+        
+
+        marker_4e5caf44d9dcfceec25d73ca87fc9c1a.bindPopup(popup_a848e1f2e9e26974731258dc2f36a94f)
+        ;
+
+        
+    
+    
+            marker_4e5caf44d9dcfceec25d73ca87fc9c1a.bindTooltip(
+                `<div>
+                     Klik untuk info: Cempaka & Sungai Tiung
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4e5caf44d9dcfceec25d73ca87fc9c1a.setIcon(icon_a00fdc285298b741a8e9c3dbfa5fdd34);
+            
+    
+            var marker_e65056c7df6420daa675d2294693058b = L.marker(
+                [-2.7167, 115.15],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_23e34e99e1cb96e22d698c526b7404fb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c63692dd50245c8b1b9b8b4aa23d07a5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_5aa7bf10cace588b999f2330761f9348 = $(`<div id="html_5aa7bf10cace588b999f2330761f9348" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Hulu Sungai Selatan</b></h4>                 <span style="font-size: 11px;">Kawasan: Kawasan Daha (Nagara)</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Banjir genangan kawasan rawa/lebak yang meluas.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Masyarakat harus menggunakan perahu, rumah lanting terdampak arus.                 </p>             </div>         </div>         </div>`)[0];
+                popup_c63692dd50245c8b1b9b8b4aa23d07a5.setContent(html_5aa7bf10cace588b999f2330761f9348);
+            
+        
+
+        marker_e65056c7df6420daa675d2294693058b.bindPopup(popup_c63692dd50245c8b1b9b8b4aa23d07a5)
+        ;
+
+        
+    
+    
+            marker_e65056c7df6420daa675d2294693058b.bindTooltip(
+                `<div>
+                     Klik untuk info: Kawasan Daha (Nagara)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e65056c7df6420daa675d2294693058b.setIcon(icon_23e34e99e1cb96e22d698c526b7404fb);
+            
+    
+            var marker_16086c24d1432ecf6452ad2461c3beb5 = L.marker(
+                [-2.7712, 115.2625],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_5da4b4389cbca17ba8e3d90a1ae38926 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "cadetblue",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_094552b2c4b794d7b795f8e0b14f3764 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_6d78fd2c99045a788a655227d660945a = $(`<div id="html_6d78fd2c99045a788a655227d660945a" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: cadetblue; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Hulu Sungai Selatan</b></h4>                 <span style="font-size: 11px;">Kawasan: Kandangan (Pusat Kota)</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:cadetblue; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga Ringan (Kuning)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Luapan Sungai Amandit saat curah hujan hulu tinggi.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Jalan raya dan fasilitas pemerintahan tergenang temporer.                 </p>             </div>         </div>         </div>`)[0];
+                popup_094552b2c4b794d7b795f8e0b14f3764.setContent(html_6d78fd2c99045a788a655227d660945a);
+            
+        
+
+        marker_16086c24d1432ecf6452ad2461c3beb5.bindPopup(popup_094552b2c4b794d7b795f8e0b14f3764)
+        ;
+
+        
+    
+    
+            marker_16086c24d1432ecf6452ad2461c3beb5.bindTooltip(
+                `<div>
+                     Klik untuk info: Kandangan (Pusat Kota)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_16086c24d1432ecf6452ad2461c3beb5.setIcon(icon_5da4b4389cbca17ba8e3d90a1ae38926);
+            
+    
+            var marker_802a527dfb08e7cfecf83cf3f590ff18 = L.marker(
+                [-2.4169, 115.2348],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_43d8aa428dc4cc2023225d7fe83d2f52 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d9674066329da351b3e7449f018aec1f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_dff5667d62385460885c0e73f16486c9 = $(`<div id="html_dff5667d62385460885c0e73f16486c9" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: darkred; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Hulu Sungai Utara</b></h4>                 <span style="font-size: 11px;">Kawasan: Amuntai & Sungai Banar</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:darkred; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga 1 (Merah)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Titik temu 3 sungai besar (Balangan, Tabalong, Negara) memicu luapan ekstrem.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Sebagian besar wilayah kota terendam, jalan lintas provinsi lumpuh.                 </p>             </div>         </div>         </div>`)[0];
+                popup_d9674066329da351b3e7449f018aec1f.setContent(html_dff5667d62385460885c0e73f16486c9);
+            
+        
+
+        marker_802a527dfb08e7cfecf83cf3f590ff18.bindPopup(popup_d9674066329da351b3e7449f018aec1f)
+        ;
+
+        
+    
+    
+            marker_802a527dfb08e7cfecf83cf3f590ff18.bindTooltip(
+                `<div>
+                     Klik untuk info: Amuntai & Sungai Banar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_802a527dfb08e7cfecf83cf3f590ff18.setIcon(icon_43d8aa428dc4cc2023225d7fe83d2f52);
+            
+    
+            var marker_8975463e8f79c831e73173bf0ca025cf = L.marker(
+                [-2.1706, 115.3789],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_d2cbc27e1106b0a229b1b6b484e0089c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6cc32f10a98792f8809b700bc18b3653 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_8063eba77b599c04871c8040db118d59 = $(`<div id="html_8063eba77b599c04871c8040db118d59" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Tabalong</b></h4>                 <span style="font-size: 11px;">Kawasan: Kelua & Banua Lawas</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Limpasan air sungai dari arah utara pegunungan.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Perkebunan karet dan pemukiman pinggir sungai terendam.                 </p>             </div>         </div>         </div>`)[0];
+                popup_6cc32f10a98792f8809b700bc18b3653.setContent(html_8063eba77b599c04871c8040db118d59);
+            
+        
+
+        marker_8975463e8f79c831e73173bf0ca025cf.bindPopup(popup_6cc32f10a98792f8809b700bc18b3653)
+        ;
+
+        
+    
+    
+            marker_8975463e8f79c831e73173bf0ca025cf.bindTooltip(
+                `<div>
+                     Klik untuk info: Kelua & Banua Lawas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8975463e8f79c831e73173bf0ca025cf.setIcon(icon_d2cbc27e1106b0a229b1b6b484e0089c);
+            
+    
+            var marker_f60da6a0ecfe0a9dc76b02cfdfb5cd20 = L.marker(
+                [-2.3364, 115.4633],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_839f79fc905d5ac408486c9cfc84ce92 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d2e562ccefb0b761321c8ee8ee721b9 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f0f5f10794f4b72402b7bae25a6f9926 = $(`<div id="html_f0f5f10794f4b72402b7bae25a6f9926" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Balangan</b></h4>                 <span style="font-size: 11px;">Kawasan: Juai & Halong</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Luapan Sungai Balangan dan Sungai Pitap.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Jembatan penghubung desa terancam putus, puluhan rumah kemasukan air.                 </p>             </div>         </div>         </div>`)[0];
+                popup_4d2e562ccefb0b761321c8ee8ee721b9.setContent(html_f0f5f10794f4b72402b7bae25a6f9926);
+            
+        
+
+        marker_f60da6a0ecfe0a9dc76b02cfdfb5cd20.bindPopup(popup_4d2e562ccefb0b761321c8ee8ee721b9)
+        ;
+
+        
+    
+    
+            marker_f60da6a0ecfe0a9dc76b02cfdfb5cd20.bindTooltip(
+                `<div>
+                     Klik untuk info: Juai & Halong
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f60da6a0ecfe0a9dc76b02cfdfb5cd20.setIcon(icon_839f79fc905d5ac408486c9cfc84ce92);
+            
+    
+            var marker_a890fbc710bb17e30bd52f1291906814 = L.marker(
+                [-2.9304, 115.1565],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_d09289c869bcb839b0592f53fba9e26b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4a28968cb66144838fb18eece0f307af = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f89e49122ab5f586921a5bd4ce483454 = $(`<div id="html_f89e49122ab5f586921a5bd4ce483454" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Tapin</b></h4>                 <span style="font-size: 11px;">Kawasan: Binuang & Margasari</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Limpasan air tambang dan luapan Sungai Tapin.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Kawasan perbatasan Tapin-Batola tergenang cukup lama.                 </p>             </div>         </div>         </div>`)[0];
+                popup_4a28968cb66144838fb18eece0f307af.setContent(html_f89e49122ab5f586921a5bd4ce483454);
+            
+        
+
+        marker_a890fbc710bb17e30bd52f1291906814.bindPopup(popup_4a28968cb66144838fb18eece0f307af)
+        ;
+
+        
+    
+    
+            marker_a890fbc710bb17e30bd52f1291906814.bindTooltip(
+                `<div>
+                     Klik untuk info: Binuang & Margasari
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a890fbc710bb17e30bd52f1291906814.setIcon(icon_d09289c869bcb839b0592f53fba9e26b);
+            
+    
+            var marker_9bb4a4e21017def18f635cf3aeaf7825 = L.marker(
+                [-3.7333, 115.4667],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_bdd355d62c02e05fb457d38a5c05ff7f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba5663e7544e5ab8de6ee01b7e5a27b7 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_9c09f7fc0205ed2da6bd459a3003700c = $(`<div id="html_9c09f7fc0205ed2da6bd459a3003700c" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: orange; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Tanah Bumbu</b></h4>                 <span style="font-size: 11px;">Kawasan: Satui & Kusan Hilir</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:orange; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Waspada (Oranye)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Luapan Sungai Satui akibat intensitas hujan tinggi & pasang laut.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Jalan Trans Kalimantan terputus, antrean kendaraan panjang, warga pesisir dievakuasi.                 </p>             </div>         </div>         </div>`)[0];
+                popup_ba5663e7544e5ab8de6ee01b7e5a27b7.setContent(html_9c09f7fc0205ed2da6bd459a3003700c);
+            
+        
+
+        marker_9bb4a4e21017def18f635cf3aeaf7825.bindPopup(popup_ba5663e7544e5ab8de6ee01b7e5a27b7)
+        ;
+
+        
+    
+    
+            marker_9bb4a4e21017def18f635cf3aeaf7825.bindTooltip(
+                `<div>
+                     Klik untuk info: Satui & Kusan Hilir
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9bb4a4e21017def18f635cf3aeaf7825.setIcon(icon_bdd355d62c02e05fb457d38a5c05ff7f);
+            
+    
+            var marker_ec97ff0187d5b4ea34b47500eefde746 = L.marker(
+                [-3.2384, 116.2238],
+                {
+}
+            ).addTo(marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d);
+        
+    
+            var icon_d63cdbd3685e4b6d757ac41f4c866d67 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "cadetblue",
+  "iconColor": "white",
+  "icon": "tint",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d7f675b6c9bd0fb342ca68408c4a00fa = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_03da221d8a50588ae4cd57b650035e67 = $(`<div id="html_03da221d8a50588ae4cd57b650035e67" style="width: 100.0%; height: 100.0%;">         <div style="width: 320px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">             <div style="background-color: cadetblue; color: white; padding: 8px; border-radius: 4px 4px 0 0;">                 <h4 style="margin: 0; font-size: 14px;"><b>Kab. Kotabaru</b></h4>                 <span style="font-size: 11px;">Kawasan: Kelumpang & Pulau Laut</span>             </div>                          <div style="padding: 10px; border: 1px solid #ccc; border-top: none; background-color: #fcfcfc;">                 <div style="margin-bottom: 8px;">                     <span style="display:inline-block; padding:3px 6px; background-color:cadetblue; color:white; font-size:10px; font-weight:bold; border-radius:3px;">                         Siaga Ringan (Kuning)                     </span>                 </div>                                  <h5 style="margin: 8px 0 3px 0; color: #d35400; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>POTENSI RISIKO</b>                 </h5>                 <p style="font-size: 11px; margin: 0 0 10px 0; line-height: 1.4;">                     Tanah longsor dan banjir bandang sporadis.                 </p>                                  <h5 style="margin: 0 0 3px 0; color: #c0392b; font-size: 12px; border-bottom: 1px solid #ddd;">                     <b>DAMPAK TERKINI</b>                 </h5>                 <p style="font-size: 11px; margin: 0; line-height: 1.4; color: #333;">                     Kerusakan rumah di lereng perbukitan dan genangan desa pesisir.                 </p>             </div>         </div>         </div>`)[0];
+                popup_d7f675b6c9bd0fb342ca68408c4a00fa.setContent(html_03da221d8a50588ae4cd57b650035e67);
+            
+        
+
+        marker_ec97ff0187d5b4ea34b47500eefde746.bindPopup(popup_d7f675b6c9bd0fb342ca68408c4a00fa)
+        ;
+
+        
+    
+    
+            marker_ec97ff0187d5b4ea34b47500eefde746.bindTooltip(
+                `<div>
+                     Klik untuk info: Kelumpang & Pulau Laut
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ec97ff0187d5b4ea34b47500eefde746.setIcon(icon_d63cdbd3685e4b6d757ac41f4c866d67);
+            
+    
+            marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d.addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            var circle_36878a0dad195f8da76b4dbee3f260b7 = L.circle(
+                [-3.4116, 114.8519],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_36878a0dad195f8da76b4dbee3f260b7.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_8b96e500a38c864565ed07c8e027e6a9 = L.circle(
+                [-3.375, 114.73],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_8b96e500a38c864565ed07c8e027e6a9.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_895b6d37942c053d4d9e09b31dcb6198 = L.circle(
+                [-3.2, 115.05],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_895b6d37942c053d4d9e09b31dcb6198.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_a360d7591b556c09e678d8880025f82d = L.circle(
+                [-2.5937, 115.3853],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_a360d7591b556c09e678d8880025f82d.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_aded86eb867e93e88b69f2b5cb650aab = L.circle(
+                [-2.6653, 115.48],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_aded86eb867e93e88b69f2b5cb650aab.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_b69deb880c3b8ac05f9bf355d9d99249 = L.circle(
+                [-3.0561, 114.6542],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_b69deb880c3b8ac05f9bf355d9d99249.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_2c0b077238b948389c1e78fca71b9704 = L.circle(
+                [-2.85, 114.75],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_2c0b077238b948389c1e78fca71b9704.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_309df8b165e2a32a9df98844141bb1cf = L.circle(
+                [-3.3512, 114.5888],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_309df8b165e2a32a9df98844141bb1cf.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_d29c6bfff9a17f3da9ef9b587268abd4 = L.circle(
+                [-3.2845, 114.6062],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_d29c6bfff9a17f3da9ef9b587268abd4.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_97d451f5492d95cfa7854fd3f0ae6366 = L.circle(
+                [-3.65, 114.68],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_97d451f5492d95cfa7854fd3f0ae6366.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_d9e9ae66b533d505af47c579f855ed12 = L.circle(
+                [-3.7972, 114.7656],
+                {"bubblingMouseEvents": true, "color": "cadetblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cadetblue", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_d9e9ae66b533d505af47c579f855ed12.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_f067c2901d68d1801af4fa5e42d385b2 = L.circle(
+                [-3.4833, 114.85],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_f067c2901d68d1801af4fa5e42d385b2.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_bd37e92bc275736f9fc0fe3929bab350 = L.circle(
+                [-2.7167, 115.15],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_bd37e92bc275736f9fc0fe3929bab350.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_372bcc3bb6a7e61618daac98b06bcd11 = L.circle(
+                [-2.7712, 115.2625],
+                {"bubblingMouseEvents": true, "color": "cadetblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cadetblue", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_372bcc3bb6a7e61618daac98b06bcd11.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_9081b564d998270b663574a13d9a76dd = L.circle(
+                [-2.4169, 115.2348],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_9081b564d998270b663574a13d9a76dd.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_2f7651cafdfb0cc1daadc1a3cf1ca1d2 = L.circle(
+                [-2.1706, 115.3789],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_2f7651cafdfb0cc1daadc1a3cf1ca1d2.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_a030a1a297af2a3a16a32fc6f684d6e9 = L.circle(
+                [-2.3364, 115.4633],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_a030a1a297af2a3a16a32fc6f684d6e9.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_ee3ece1fa25f7d137558582f2f756fca = L.circle(
+                [-2.9304, 115.1565],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_ee3ece1fa25f7d137558582f2f756fca.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_e6751878b40ab4ec7ea3364bb6a75565 = L.circle(
+                [-3.7333, 115.4667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_e6751878b40ab4ec7ea3364bb6a75565.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_70a37b773bcb25a2bc4d46ac5efda96f = L.circle(
+                [-3.2384, 116.2238],
+                {"bubblingMouseEvents": true, "color": "cadetblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "cadetblue", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000, "stroke": true, "weight": 3}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+        
+    
+            circle_70a37b773bcb25a2bc4d46ac5efda96f.bindTooltip(
+                `<div>
+                     Zona Terdampak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_ed7d8752b39eb7f613d5508e3c4880c0_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_da25ca05331566fc96026689a91bad57,
+                },
+                overlays :  {
+                    "HeatMap Risiko Bencana" : feature_group_a32d91f7522539455c1b55eb1174f308,
+                    "Detail Titik Terdampak" : marker_cluster_3c9fcf7304ca26c4c5becd83230c0f0d,
+                },
+            };
+            let layer_control_ed7d8752b39eb7f613d5508e3c4880c0 = L.control.layers(
+                layer_control_ed7d8752b39eb7f613d5508e3c4880c0_layers.base_layers,
+                layer_control_ed7d8752b39eb7f613d5508e3c4880c0_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_033772ff25239762428ba93985ddfe90);
+
+        
+</script>
+</html>
